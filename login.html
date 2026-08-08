@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login / Sign Up</title>
+    <link rel="stylesheet" href="./styles/navbar.css" />
+    <link rel="stylesheet" href="./styles/home.css" />
+    <style>
+      .login-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 70vh;
+        padding: 2rem;
+        background-image: url('./images/bg3.png');
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-size: contain;
+        gap: 2rem;
+      }
+      .login-form-container {
+        background: white;
+        padding: 3rem;
+        border-radius: 10px;
+        width: 90%;
+        max-width: 450px;
+        box-shadow: 0px 0px 20px rgba(0,0,0,0.2);
+      }
+      .login-form-container h1 {
+        text-align: center;
+        margin-bottom: 2rem;
+        font-size: 3rem;
+        letter-spacing: -5px;
+      }
+      .login-form-container h1 .titleSpan {
+        background-color: #E95420;
+        color: white;
+        text-shadow: -10px 10px 4px black;
+      }
+      .form-tabs {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        border-bottom: 2px solid #E95420;
+      }
+      .form-tab {
+        padding: 0.8rem 1.5rem;
+        cursor: pointer;
+        background: none;
+        border: none;
+        font-size: 1rem;
+        font-weight: 500;
+        color: #666;
+        transition: all 0.3s;
+      }
+      .form-tab.active {
+        color: #E95420;
+        border-bottom: 3px solid #E95420;
+        font-weight: bold;
+      }
+      .form-tab:hover {
+        color: #E95420;
+      }
+      .form-section {
+        display: none;
+      }
+      .form-section.active {
+        display: block;
+      }
+      .form-section input {
+        width: 100%;
+        padding: 0.8rem;
+        margin: 0.5rem 0 1rem 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        outline: none;
+        font-size: 1rem;
+      }
+      .form-section input:focus {
+        border-color: #E95420;
+      }
+      .form-section label {
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+      .form-section button {
+        width: 100%;
+        padding: 0.8rem;
+        background-color: #E95420;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1rem;
+        margin-top: 1rem;
+      }
+      .form-section button:hover {
+        background-color: #c7441a;
+      }
+      .error-message {
+        color: red;
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+        display: none;
+      }
+      .error-message.show {
+        display: block;
+      }
+      .success-message {
+        color: green;
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+        display: none;
+      }
+      .success-message.show {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="navItemContainer">
+        <a style="text-decoration: none; color: black" href="./index.html">home</a>
+        <a style="text-decoration: none; color: black" href="./explore.html">explore</a>
+      </div>
+      <a href="./index.html">
+        <img id="websiteLogo" src="./images/logo.png" alt="logo"/>
+      </a>
+      <div class="navItemContainer">
+        <a style="text-decoration: none; color: black" href="./contact.html">contact</a>
+        <a style="text-decoration: none; color: black" href="">about</a>
+        <div>
+          <a href="./login.html"><img id="loginIcon" src="./images/login.png" alt="login"/></a>
+          <a href="./login.html"><button id="navBtn">sign in</button></a>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <div class="login-container">
+        <div class="login-form-container">
+          <h1>LO<span class="titleSpan">G</span>IN</h1>
+          <div class="form-tabs">
+            <button class="form-tab active" onclick="switchTab('login')">Login</button>
+            <button class="form-tab" onclick="switchTab('signup')">Sign Up</button>
+          </div>
+          
+          <!-- Login Form -->
+          <div id="loginForm" class="form-section active">
+            <form id="loginFormSubmit">
+              <label>Email</label>
+              <input type="email" id="loginEmail" placeholder="Enter your email" required>
+              <label>Password</label>
+              <input type="password" id="loginPassword" placeholder="Enter your password" required>
+              <div class="error-message" id="loginError"></div>
+              <button type="submit">Login</button>
+            </form>
+          </div>
+
+          <!-- Sign Up Form -->
+          <div id="signupForm" class="form-section">
+            <form id="signupFormSubmit">
+              <label>Name</label>
+              <input type="text" id="signupName" placeholder="Enter your name" required>
+              <label>Email</label>
+              <input type="email" id="signupEmail" placeholder="Enter your email" required>
+              <label>Password</label>
+              <input type="password" id="signupPassword" placeholder="Enter your password (min 6 characters)" required minlength="6">
+              <div class="error-message" id="signupError"></div>
+              <div class="success-message" id="signupSuccess"></div>
+              <button type="submit">Sign Up</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="col1">
+        <div class="gcContainer">
+          <p class="gc">MADE BY</p>
+          <p class="gc name">KANISHK MALIK</p>
+          <p class="gc name">CHEEKATI GANESH</p>
+          <p class="gc name">AARUSHI GARG</p>
+        </div>
+        <h1 id="copyright">COPYRIGHT © 2025</h1>
+      </div>
+      <div class="smContainer">
+        <a class="smTags" style="text-decoration: none; color: black; font-weight: lighter; cursor: pointer;">FACEBOOK <span style="font-weight: bolder">/</span></a>
+        <a class="smTags" style="text-decoration: none; color: black; font-weight: lighter; cursor: pointer;">INSTAGRAM <span style="font-weight: bolder">/</span></a>
+        <a class="smTags" style="text-decoration: none; color: black; font-weight: lighter; cursor: pointer;">LINKEDiN <span style="font-weight: bolder">/</span></a>
+        <a class="smTags" style="text-decoration: none; color: black; font-weight: lighter; cursor: pointer;">TWITTER</a>
+      </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+    <script>
+      function switchTab(tab) {
+        const loginTab = document.querySelector('.form-tab:first-child');
+        const signupTab = document.querySelector('.form-tab:last-child');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+
+        if (tab === 'login') {
+          loginTab.classList.add('active');
+          signupTab.classList.remove('active');
+          loginForm.classList.add('active');
+          signupForm.classList.remove('active');
+        } else {
+          signupTab.classList.add('active');
+          loginTab.classList.remove('active');
+          signupForm.classList.add('active');
+          loginForm.classList.remove('active');
+        }
+      }
+    </script>
+  </body>
+</html>
+

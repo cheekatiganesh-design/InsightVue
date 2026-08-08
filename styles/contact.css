@@ -1,0 +1,114 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+  display: flex;
+  overflow-x: hidden;
+  flex-direction: column;
+  font-family: "Roboto", sans-serif;
+  height: max-content;
+  gap: 1rem;
+}
+.contactHeroContainer{
+  display: flex;
+  gap: 1rem;
+  padding: 2rem;
+  background-image: url("../images/contactbg.png");
+  height: max-content;
+  background-repeat: no-repeat;
+  background-size:contain;
+  justify-content: center;
+  background-position: center center;
+}
+.contactTextContainer{
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+  padding: 1rem;
+  align-items: center;
+  width: max-content;
+  align-items: center;
+  justify-content: center;
+  height: max-content;
+  align-self: center;
+}
+#contactFeed{
+font-weight:300;
+}
+.heroFeed{
+  font-size: 10rem;
+  letter-spacing:-18px;
+  text-align: center;
+}
+.titleSpan{
+    background-color: #bf1363;
+    text-shadow: -10px 10px 4px black;
+    color: white;
+    animation: slideIn 3s ease-in-out infinite alternate;
+}
+#emailBtn{
+  padding: 15px;
+  background-color: white;
+  border-radius: 8px;
+  width: 10vw;
+  cursor: pointer;
+  border: 2px solid black;
+}
+#emailBtn:hover{
+  background-color: black;
+  color: white;
+}
+
+@media screen and (max-width : 1163px){
+.heroFeed{
+  font-size: 8.5rem;
+}
+#contactFeed{
+  font-size: 1.5rem;
+}
+}
+@media screen and (max-width:1000px){
+  .heroFeed{
+    font-size: 7.5rem;
+  }
+  #contactFeed{
+    font-size: 1rem;
+  }
+}
+@media screen and (max-width:900px) {
+  #emailBtn{
+    width: 20vw;
+  }
+}
+@media screen and (max-width:846px){
+  .heroFeed{
+    font-size: 6.5rem;
+  }
+}
+@media screen and (max-width:726px){
+  .heroFeed{
+    font-size: 5rem;
+    letter-spacing: -10px;
+  }
+  .contactTextContainer{
+    gap: 4rem;
+  }
+}
+@media screen and (max-width:550px) {
+  .heroFeed{
+    font-size: 4rem;
+    letter-spacing: -5px;
+  }
+  .contactHeroContainer{
+    flex-direction: row;
+    justify-content: center;
+  }
+  #emailBtn{
+    width: 25vw;
+    padding: 10px;
+  }
+}

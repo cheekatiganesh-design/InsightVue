@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>byPeople</title>
+    <link rel="stylesheet" href="./styles/home.css" />
+    <link rel="stylesheet" href="./styles/navbar.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+      .popup-container {
+        display: none; 
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(5px);
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+      }
+      .popup-form {
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        width: 90%;
+        max-width: 450px;
+        box-shadow: 0px 0px 20px rgba(0,0,0,0.2);
+        position: relative;
+        animation: popupIn 0.3s ease-out;
+      }
+      .popup-form h2 {
+        margin-bottom: 1rem;
+        text-align: center;
+        font-weight: bold;
+      }
+      .popup-form label {
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+      .popup-form input,
+      .popup-form textarea {
+        width: 100%;
+        padding: 0.7rem;
+        margin: 0.4rem 0 1rem 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        outline: none;
+      }
+      .popup-form button {
+        background-color: #E95420;
+        color: white;
+        padding: 0.8rem;
+        width: 100%;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+      .close-btn {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #333;
+      }
+      @keyframes popupIn {
+        from {
+          opacity: 0;
+          transform: scale(0.7);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      .blur {
+        filter: blur(5px);
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="navItemContainer">
+        <a style="text-decoration: none; color: black" href="./index.html">home</a>
+        <a style="text-decoration: none; color: black" href="./explore.html">explore</a>
+      </div>
+      <a href="./index.html">
+        <img id="websiteLogo" src="./images/logo.png" alt="logo"/>
+      </a>
+      <div class="navItemContainer">
+        <a style="text-decoration: none; color: black" href="./contact.html">contact</a>
+        <a style="text-decoration: none; color: black" href="./about.html">about</a>
+        <div>
+          <a href="./login.html" id="loginLink"><img id="loginIcon" src="./images/login.png" alt="login"/></a>
+          <a href="./login.html" id="signInLink"><button id="navBtn">sign in</button></a>
+          <button id="logoutBtn" style="display: none; background-color: white; padding: 8px; border: 2px solid black; border-radius: 5px; width: 7vw; cursor: pointer;">logout</button>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <div class="heroContainer">
+        <h1 id="nameTitle">Share your thoughts</h1>
+        <h1 class="heroTitle">
+          <span class="titleSpan">I</span>NSI<span class="titleSpan">G</span>HT
+        </h1>
+        <h1 class="heroTitle">
+          VU<span class="titleSpan">E</span>
+        </h1>
+        <button  id="heroBtn"><a style="text-decoration: none;" href="./explore.html">DIVE IN</a> </button>
+      </div>
+      <div class="carContainer">
+        <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active" data-bs-interval="10000">
+              <img src="./images/m.jpg" class="d-block w-100" alt="..." />
+            </div>
+            <div class="carousel-item" data-bs-interval="2000">
+              <img src="./images/n.jpeg" class="d-block w-100" alt="..." />
+            </div>
+            <div class="carousel-item">
+              <img src="./images/o.jpg" class="d-block w-100" alt="..." />
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+        <div class="carText">
+          <p class="cText">wanna share some thoughts?</p>   
+          <button id="writeBtn">Write</button>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="col1">
+        <div class="gcContainer">
+          <p class="gc">MADE BY</p>
+          <p class="gc name">KANISHK MALIK</p>
+          <p class="gc name">CHEEKATI GANESH</p>
+          <p class="gc name">SUJAL SARAF</p>
+           <p class="gc name">ROHIT KUMAR SINGH</p>
+        </div>
+        <h1 id="copyright">COPYRIGHT © 2025</h1>
+      </div>
+      <div class="smContainer">
+        <a class="smTags" style="text-decoration: none; color: black; font-weight: lighter; cursor: pointer;">FACEBOOK <span style="font-weight: bolder">/</span></a>
+        <a class="smTags" style="text-decoration: none; color: black; font-weight: lighter; cursor: pointer;">INSTAGRAM <span style="font-weight: bolder">/</span></a>
+        <a class="smTags" style="text-decoration: none; color: black; font-weight: lighter; cursor: pointer;">LINKEDiN <span style="font-weight: bolder">/</span></a>
+        <a class="smTags" style="text-decoration: none; color: black; font-weight: lighter; cursor: pointer;">TWITTER</a>
+      </div>
+    </footer>
+
+    <div id="contactPopup" class="popup-container">
+      <div class="popup-form">
+        <span id="closePopup" class="close-btn">&times;</span>
+        <h2>WRITE YOUR TWEET</h2>
+        <form id="tweetFormIndex">
+          <div class="cardImgName">
+            <img class="cardImg" id="profileImgIndex" width="30" height="30" src="./images/bg3.png" alt="cardImg" style="border-radius: 50%; object-fit: cover; cursor: pointer;" title="Click to change profile picture" />
+            <p class="cardName" id="userNameIndex">KANISHK MALIK</p>
+          </div>
+          <input type="file" id="profilePicUploadIndex" accept="image/*" style="display: none;" />
+          <input type="text" id="profilePicUrlIndex" placeholder="Or paste image URL here" style="display: none; width: 100%; padding: 0.5rem; margin: 0.5rem 0; border-radius: 5px; border: 1px solid #ccc; font-size: 0.9rem;" />
+          <textarea rows="4" placeholder="Type your message..." required></textarea>
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+  </body>
+</html> 

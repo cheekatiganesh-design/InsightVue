@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore</title>
+    <link rel="stylesheet" href="./styles/navbar.css" />
+    <link rel="stylesheet" href="./styles/explore.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+      .popup-container {
+        display: none; 
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(5px);
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+      }
+      .popup-form {
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        width: 90%;
+        max-width: 450px;
+        box-shadow: 0px 0px 20px rgba(0,0,0,0.2);
+        position: relative;
+        animation: popupIn 0.3s ease-out;
+      }
+      .popup-form h2 {
+        margin-bottom: 1rem;
+        text-align: center;
+        font-weight: bold;
+      }
+      .popup-form input,
+      .popup-form textarea {
+        width: 100%;
+        padding: 0.7rem;
+        margin: 0.4rem 0 1rem 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        outline: none;
+      }
+      .popup-form button {
+        background-color:#9112BC;
+        color: white;
+        padding: 0.8rem;
+        width: 100%;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+      .close-btn {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #333;
+      }
+      @keyframes popupIn {
+        from {
+          opacity: 0;
+          transform: scale(0.7);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      .blur {
+        filter: blur(5px);
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="navItemContainer">
+        <a style="text-decoration: none; color: black" href="./index.html">home</a>
+        <a style="text-decoration: none; color: black" href="./explore.html">explore</a>
+      </div>
+      <a href="./index.html">
+        <img id="websiteLogo" src="./images/logo.png" alt="logo"/>
+      </a>
+      <div class="navItemContainer">
+        <a style="text-decoration: none; color: black" href="./contact.html">contact</a>
+        <a style="text-decoration: none; color: black" href="./about.html">about</a>
+        <div>
+          <a href="./login.html" id="loginLink"><img id="loginIcon" src="./images/login.png" alt="login"/></a>
+          <a href="./login.html" id="signInLink"><button id="navBtn">sign in</button></a>
+          <button id="logoutBtn" style="display: none; background-color: white; padding: 8px; border: 2px solid black; border-radius: 5px; width: 7vw; cursor: pointer;">logout</button>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <div class="exploreHeroContainer">
+        <div class="exploreTitleContainer">
+          <h1 id="nameFeed">explore.</h1>
+          <h1 class="heroFeed">
+            VO<span class="titleSpan">I</span>CE<span class="titleSpan">S</span>
+            FRO<span class="titleSpan">M</span> T<span class="titleSpan">HE</span>
+            <span class="titleSpan">C</span>OMMU<span class="titleSpan">N</span>ITY
+          </h1>
+          <input id="searchInput" type="text" />
+        </div>
+      </div>
+      <div class="feedContainer">
+        <div class="feedSection">
+          <div class="feedNavbar">
+            <a href="" style="color: #9112BC;">general</a>
+            <a href="" style="color: #9112BC;">sports</a>
+            <a href="" style="color: #9112BC;">fests</a>
+            <a href="" style="color: #9112BC;">campus</a>
+            <a href="" style="color: #9112BC;">academic</a>
+          </div>
+          <div class="postSection">
+            <div id="postsContainer">
+              <!-- Posts will be loaded here -->
+            </div>
+          </div>
+        </div>
+        <div class="subscribeSection">
+          <div class="createPostContainer">
+            <h1 class="shareText">S<span class="shareSpan">H</span>A<span class="shareSpan">R</span>E <span class="shareSpan">Y</span>OUR TH<span class="shareSpan">O</span>UGHTS</h1>
+            <button id="createBtn">Create Post</button>
+          </div>
+          <div class="followContainer">
+            <h3 class="followText">Follow us on</h3>
+            <div class="followSmContainer">
+              <a class="smIcon"><img width="30" height="30" src="./images/insta.png" alt=""></a>
+              <a class="smIcon"><img width="30" height="30" src="./images/linkedin.png" alt=""></a>
+              <a class="smIcon"><img width="30" height="30" src="./images/facebook.png" alt=""></a>
+              <a class="smIcon"><img width="30" height="30" src="./images/x.png" alt=""></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="col1">
+        <div class="gcContainer">
+          <p class="gc">MADE BY</p>
+          <p class="gc name">KANISHK MALIK</p>
+          <p class="gc name">CHEEKATI GANESH</p>
+          <p class="gc name">SUJAL SARAF</p>
+           <p class="gc name">ROHIT KUMAR SINGH</p>
+        </div>
+        <h1 id="copyright">COPYRIGHT © 2025</h1>
+      </div>
+      <div class="smContainer">
+        <a class="smTags" style="font-weight: lighter; cursor: pointer;">FACEBOOK <span style="font-weight: bolder">/</span></a>
+        <a class="smTags" style="font-weight: lighter; cursor: pointer;">INSTAGRAM <span style="font-weight: bolder">/</span></a>
+        <a class="smTags" style="font-weight: lighter; cursor: pointer;">LINKEDiN <span style="font-weight: bolder">/</span></a>
+        <a class="smTags" style="font-weight: lighter; cursor: pointer;">TWITTER</a>
+      </div>
+    </footer>
+
+    <div id="contactPopup" class="popup-container">
+      <div class="popup-form">
+        <span id="closePopup" class="close-btn">&times;</span>
+        <h2>WRITE YOUR TWEET</h2>
+        <form id="tweetFormExplore">
+          <div class="cardImgName">
+            <img class="cardImg" id="profileImgExplore" width="30" height="30" src="./images/bg3.png" alt="cardImg" style="border-radius: 50%; object-fit: cover; cursor: pointer;" title="Click to change profile picture" />
+            <p class="cardName" id="userNameExplore">KANISHK MALIK</p>
+          </div>
+          <input type="file" id="profilePicUploadExplore" accept="image/*" style="display: none;" />
+          <input type="text" id="profilePicUrlExplore" placeholder="Or paste image URL here" style="display: none; width: 100%; padding: 0.5rem; margin: 0.5rem 0; border-radius: 5px; border: 1px solid #ccc; font-size: 0.9rem;" />
+          <textarea rows="4" placeholder="Type your message..." required></textarea>
+          <button type="submit">POST</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+  </body>
+</html> 
