@@ -14,15 +14,29 @@ What would happen if we removed it?
   a bigger file to fix it.
 """
 
-from pymongo import MongoClient
-
 # Connect to MongoDB running on your computer (default port 27017).
 # "insightvue" is the name of our database — MongoDB creates it automatically
 # the first time we save data into it.
-client = MongoClient("mongodb://localhost:27017/")
+import os
+from dotenv import load_dotenv
+from pymongo import MongoClient
+
+# Load variables from .env
+load_dotenv()
+
+# Get MongoDB connection string
+MONGODB_URI = os.environ.get("MONGODB_URI")
+
+if not MONGODB_URI:
+    raise RuntimeError("MONGODB_URI environment variable is not set")
+
+# Connect to MongoDB Atlas
+client = MongoClient(MONGODB_URI)
+
+# Select database
 db = client["insightvue"]
 
-# Three collections — one for each type of data our frontend needs.
-users_collection = db["users"]       # login accounts
-posts_collection = db["posts"]       # community posts / tweets
-messages_collection = db["messages"]  # contact form submissions
+# Collections
+users_collection = db["users"]
+posts_collection = db["posts"]
+messages_collection = db["messages"]

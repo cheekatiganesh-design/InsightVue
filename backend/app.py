@@ -32,8 +32,7 @@ from bson.errors import InvalidId
 from flask import Flask, jsonify, request, send_from_directory, session
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from database import messages_collection, posts_collection, users_collection
-
+from backend.database import messages_collection, posts_collection, users_collection
 # ---------------------------------------------------------------------------
 # Flask setup
 # ---------------------------------------------------------------------------
@@ -45,7 +44,7 @@ app = Flask(__name__)
 
 # Secret key is used to encrypt session cookies (keeps users logged in).
 # In a real production app you would use an environment variable instead.
-app.secret_key = "insightvue-dev-secret-change-in-production"
+app.secret_key = os.environ.get("SECRET_KEY", "insightvue-dev-secret")
 
 
 # ---------------------------------------------------------------------------
